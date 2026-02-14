@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Love Letter</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            background: linear-gradient(to bottom right, #ffd6e0, #ffeef5);
+            overflow-x: hidden;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            animation: floatUp 10s linear infinite;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+
+        .page {
+            display: none;
+            padding: 40px 20px;
+        }
+
+        .letter {
+            background: #fffafc;
+            max-width: 750px;
+            margin: auto;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c2185b;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        button {
+            padding: 12px 28px;
+            margin: 20px 10px 0 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 25px;
+            background-color: #c2185b;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #880e4f;
+            transform: scale(1.05);
+        }
+
+        img {
+            width: 260px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 15px 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .image-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (8 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+    <div class="letter">
+        <h1>My Dearest</h1>
+        <p>
+            There are moments in life when you meet someone who quietly changes everything.
+            You did that for me.
+            Your kindness, your warmth, and the calm strength you carry within you
+            make you incredibly beautiful in ways words can barely describe.
+
+            Being around you feels peaceful.
+            Listening to you feels meaningful.
+            Caring about you feels natural.
+
+            So today, I want to ask you something from the heart —
+            will you be my Valentine?
+        </p>
+
+        <div style="text-align:center;">
+            <button onclick="goToPage('page3')">Yes</button>
+            <button onclick="goToPage('page2')" style="background:#888;">No</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="letter">
+        <h1>Are You Sure?</h1>
+        <p>
+            I respect every choice you make.
+            But someone as rare and genuine as you deserves
+            to be celebrated and cherished.
+
+            Maybe… just reconsider once more?
+        </p>
+
+        <div style="text-align:center;">
+            <button onclick="goToPage('page1')">Go Back</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="letter">
+        <h1>Thank You</h1>
+        <p>
+            I knew your heart would understand mine.
+            You are thoughtful, gentle, and stronger than you realise.
+            And I admire you deeply.
+
+            Let’s choose how we create a beautiful memory together.
+        </p>
+
+        <div style="text-align:center;">
+            <button onclick="showPlan('beach')">Beach</button>
+            <button onclick="showPlan('cafe')">Cafe</button>
+            <button onclick="showPlan('garden')">Garden</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+    <div class="letter">
+        <h1>Our Plan</h1>
+        <p id="planText"></p>
+        <div class="image-container" id="placeImages"></div>
+        <div style="text-align:center;">
+            <button onclick="goToPage('page5')">A Message For You</button>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 5 -->
+<div id="page5" class="page">
+    <div class="letter">
+        <h1>For You</h1>
+        <p>
+            I know you are going through a lot right now.
+            Some days are heavier than others,
+            and sometimes you carry more than you show.
+
+            I want you to know how proud I am of you.
+            You continue to move forward even when things are difficult.
+            That strength is something I truly admire.
+
+            Please remember:
+            • You are stronger than you think.
+            • It is okay to rest.
+            • You deserve happiness.
+            • You deserve peace.
+            • You are deeply appreciated.
+
+            No matter what, I will always support you.
+        </p>
+    </div>
+</div>
+
+<script>
+function goToPage(pageId) {
+    let pages = document.getElementsByClassName("page");
+    for (let i = 0; i < pages.length; i++) {
+        pages[i].style.display = "none";
+    }
+    document.getElementById(pageId).style.display = "block";
+}
+
+function showPlan(place) {
+    let text = "";
+    let images = "";
+
+    if (place === "beach") {
+        text = "We will walk along the shoreline during sunset, dressed in soft matching tones, letting the sound of the waves create a quiet and beautiful evening.";
+        images = `
+            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2" />
+            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21" />
+        `;
+    }
+    else if (place === "cafe") {
+        text = "We will sit in a cozy café, dressed elegantly, sharing coffee and dessert while talking about dreams, life, and everything in between.";
+        images = `
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24" />
+            <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814" />
+        `;
+    }
+    else if (place === "garden") {
+        text = "We will walk through blooming gardens, wearing soft pastel shades, enjoying a peaceful picnic and capturing quiet, beautiful moments together.";
+        images = `
+            <img src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2" />
+            <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" />
+        `;
+    }
+
+    document.getElementById("planText").innerText = text;
+    document.getElementById("placeImages").innerHTML = images;
+    goToPage('page4');
+}
+
+goToPage('page1');
+</script>
+
+</body>
+</html>
